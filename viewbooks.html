@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Books | Library Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background: #34495e;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 800px;
+            background: white;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        .available {
+            color: green;
+            font-weight: bold;
+        }
+
+        .issued {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Library Management System</h1>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="addbook.html">Add Book</a>
+    <a href="issuebook.html">Issue Book</a>
+    <a href="returnbook.html">Return Book</a>
+    <a href="viewbooks.html">View Books</a>
+    <a href="about.html">About</a>
+</nav>
+
+<div class="container">
+    <h2>Available Books</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Book ID</th>
+                <th>Book Name</th>
+                <th>Author</th>
+                <th>Quantity</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="bookTable"></tbody>
+    </table>
+</div>
+
+<script>
+    // Sample data (can be replaced with database later)
+    let books = [
+        { id: "B101", name: "C Programming", author: "Dennis Ritchie", qty: 3, issued: false },
+        { id: "B102", name: "Java Basics", author: "James Gosling", qty: 1, issued: true },
+        { id: "B103", name: "Python Guide", author: "Guido van Rossum", qty: 5, issued: false }
+    ];
+
+    let table = document.getElementById("bookTable");
+
+    books.forEach(book => {
+        let row = `
+            <tr>
+                <td>${book.id}</td>
+                <td>${book.name}</td>
+                <td>${book.author}</td>
+                <td>${book.qty}</td>
+                <td class="${book.issued ? 'issued' : 'available'}">
+                    ${book.issued ? "Issued" : "Available"}
+                </td>
+            </tr>
+        `;
+        table.innerHTML += row;
+    });
+</script>
+
+</body>
+</html>

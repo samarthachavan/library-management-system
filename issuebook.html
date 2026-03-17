@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Issue Book | Library Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background: #34495e;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 400px;
+            background: white;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e7e34;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Library Management System</h1>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="addbook.html">Add Book</a>
+    <a href="issuebook.html">Issue Book</a>
+    <a href="returnbook.html">Return Book</a>
+    <a href="viewbooks.html">View Books</a>
+    <a href="about.html">About</a>
+</nav>
+
+<div class="container">
+    <h2>Issue Book</h2>
+
+    <label>Book ID</label>
+    <input type="text" id="bookId" placeholder="Enter Book ID">
+
+    <label>Student Name</label>
+    <input type="text" id="studentName" placeholder="Enter Student Name">
+
+    <label>Issue Date</label>
+    <input type="date" id="issueDate">
+
+    <button onclick="issueBook()">Issue Book</button>
+
+    <p class="success" id="message"></p>
+</div>
+
+<script>
+    function issueBook() {
+        let bookId = document.getElementById("bookId").value;
+        let student = document.getElementById("studentName").value;
+        let date = document.getElementById("issueDate").value;
+
+        if (bookId === "" || student === "" || date === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        document.getElementById("message").innerText =
+            "✅ Book issued successfully to " + student;
+
+        // Clear fields
+        document.getElementById("bookId").value = "";
+        document.getElementById("studentName").value = "";
+        document.getElementById("issueDate").value = "";
+    }
+</script>
+
+</body>
+</html>

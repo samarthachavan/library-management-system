@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Book | Library Management System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background: #34495e;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            max-width: 400px;
+            background: white;
+            margin: 40px auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📚 Library Management System</h1>
+</header>
+
+<nav>
+    <a href="home.html">Home</a>
+    <a href="addbook.html">Add Book</a>
+    <a href="issuebook.html">Issue Book</a>
+    <a href="returnbook.html">Return Book</a>
+    <a href="viewbooks.html">View Books</a>
+    <a href="about.html">About</a>
+</nav>
+
+<div class="container">
+    <h2>Add New Book</h2>
+
+    <label>Book ID</label>
+    <input type="text" id="bookId" placeholder="Enter Book ID">
+
+    <label>Book Name</label>
+    <input type="text" id="bookName" placeholder="Enter Book Name">
+
+    <label>Author Name</label>
+    <input type="text" id="author">
+
+    <label>Quantity</label>
+    <input type="number" id="quantity">
+
+    <button onclick="addBook()">Add Book</button>
+
+    <p class="success" id="message"></p>
+</div>
+
+<script>
+    function addBook() {
+        let id = document.getElementById("bookId").value;
+        let name = document.getElementById("bookName").value;
+        let author = document.getElementById("author").value;
+        let qty = document.getElementById("quantity").value;
+
+        if (id === "" || name === "" || author === "" || qty === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        document.getElementById("message").innerText =
+            "✅ Book added successfully!";
+
+        // Clear fields
+        document.getElementById("bookId").value = "";
+        document.getElementById("bookName").value = "";
+        document.getElementById("author").value = "";
+        document.getElementById("quantity").value = "";
+    }
+</script>
+
+</body>
+</html>

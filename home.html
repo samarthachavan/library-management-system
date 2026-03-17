@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Management System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: 
+                linear-gradient(rgba(244,246,248,0.85), rgba(244,246,248,0.85)),
+                url("https://images.unsplash.com/photo-1524995997946-a1c2e315a42f");
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        header {
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background: rgba(52, 73, 94, 0.95);
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .container h2 {
+            color: #2c3e50;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.95);
+            padding: 15px;
+            width: 220px;
+            border-radius: 10px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            color: #007bff;
+            margin-bottom: 8px;
+        }
+
+        footer {
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Library Management System</h1>
+    <p>Manage Books Easily and Efficiently</p>
+</header>
+
+<nav>
+  <a href="home.html">Home</a>
+    <a href="addbook.html">Add Book</a>
+    <a href="issuebook.html">Issue Book</a>
+    <a href="returnbook.html">Return Book</a>
+    <a href="viewbooks.html">View Books</a>
+    <a href="about.html">About</a>
+</nav>
+
+<div class="container">
+    <h2>Welcome to the Library</h2>
+    <p>This system helps you manage books, issue and return them easily.</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" alt="Add Books">
+            <h3>Add Books</h3>
+            <p>Add new books to the library database.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da" alt="Issue Books">
+            <h3>Issue Books</h3>
+            <p>Issue books to students or members.</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba" alt="Return Books">
+            <h3>Return Books</h3>
+            <p>Track and manage returned books.</p>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Library Management System</p>
+</footer>
+
+</body>
+</html>
